@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Login & Sign Up · Hangry RVCE</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+
+<header class="portal-nav">
+  <div class="portal-wrap portal-nav__inner">
+    <a class="brand-mark" href="index.html">
+      <span class="brand-tile" aria-hidden="true">H</span>
+      Hangry
+    </a>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a class="nav-pill-link" href="canteen-login.html">Canteen Staff Portal</a>
+      <a class="nav-pill-link" href="index.html">← Back to Menu</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-main">
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <span class="auth-badge">RVCE Student Portal</span>
+        <h1>Skip the break-time canteen line.</h1>
+        <p>Sign in with your student account to pre-order across all 4 RVCE campus canteens, earn Healthy Stamps, and track your kitchen token live.</p>
+        <ul class="auth-perks">
+          <li><span class="dot">1</span><span><strong>4 Campus Canteens:</strong> Café Mingos, MM Foods (Chem), Main Mingos & MM Foods (Library).</span></li>
+          <li><span class="dot">2</span><span><strong>Live Kitchen Updates:</strong> Watch your order move from Placed → Preparing → Ready on Shelf.</span></li>
+          <li><span class="dot">3</span><span><strong>10-Min Prep Guarantee:</strong> Pick your exact break slot and collect without waiting.</span></li>
+        </ul>
+      </div>
+      <div style="font-size:13px; color:#b8a68e; border-top:1px solid rgba(255,255,255,0.12); padding-top:14px;">
+        RV College of Engineering · Design Thinking Lab (SDG 3)
+      </div>
+    </aside>
+
+    <section class="auth-card" aria-label="Student Authentication">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="alert-box" class="alert" role="alert"></div>
+      <div id="otp-inbox" class="alert alert--otp" role="status"></div>
+
+      <!-- 1. Sign In Form -->
+      <form id="form-login" novalidate>
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in with your username or email ID.</p>
+
+        <div class="field">
+          <label for="login-id">Username or Email ID</label>
+          <input id="login-id" type="text" autocomplete="username" placeholder="e.g. student_demo or you@rvce.edu.in" required>
+        </div>
+
+        <div class="field">
+          <label for="login-pwd">
+            <span>Password</span>
+            <button type="button" class="btn-link" id="open-forgot">Forgot password?</button>
+          </label>
+          <div class="input-wrap">
+            <input id="login-pwd" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button type="button" class="pwd-toggle" data-toggle="login-pwd">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-login">Sign In to Hangry</button>
+
+        <details class="demo-box">
+          <summary>Quick Test Account (Demo Student)</summary>
+          <div class="demo-grid">
+            <div class="demo-cred">
+              <code>student_demo · Student@2026</code>
+              <button type="button" class="demo-fill-btn" id="fill-demo-student">Fill</button>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <!-- 2. Create Account Form -->
+      <form id="form-register" hidden novalidate>
+        <h2>Create student account</h2>
+        <p class="auth-sub">Register once to pre-order and track tokens live.</p>
+
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" autocomplete="name" placeholder="e.g. Ullash Kumar" required>
+        </div>
+
+        <div class="field">
+          <label for="reg-user">Username</label>
+          <input id="reg-user" type="text" autocomplete="username" placeholder="letters, numbers, underscore (e.g. ullash_rvce)" required>
+        </div>
+
+        <div class="field">
+          <label for="reg-email">Email ID</label>
+          <input id="reg-email" type="email" autocomplete="email" placeholder="e.g. ullash@rvce.edu.in" required>
+        </div>
+
+        <div class="field">
+          <label for="reg-pwd">Password (min 6 characters)</label>
+          <div class="input-wrap">
+            <input id="reg-pwd" type="password" autocomplete="new-password" placeholder="Create a strong password" required>
+            <button type="button" class="pwd-toggle" data-toggle="reg-pwd">Show</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="reg-pwd2">Confirm Password</label>
+          <div class="input-wrap">
+            <input id="reg-pwd2" type="password" autocomplete="new-password" placeholder="Re-enter password" required>
+            <button type="button" class="pwd-toggle" data-toggle="reg-pwd2">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-register">Create Account</button>
+      </form>
+
+      <!-- 3. Forgot Password Flow -->
+      <form id="form-forgot" hidden novalidate>
+        <h2>Reset password</h2>
+        <p class="auth-sub">Enter your registered username or email ID to receive a 6-digit verification code.</p>
+
+        <div id="forgot-step-1">
+          <div class="field">
+            <label for="fp-id">Registered Username or Email ID</label>
+            <input id="fp-id" type="text" placeholder="e.g. ullash@rvce.edu.in" required>
+          </div>
+          <button type="button" class="btn-submit" id="btn-send-otp">Send Verification Code</button>
+        </div>
+
+        <div id="forgot-step-2" hidden>
+          <div class="field">
+            <label for="fp-otp">6-Digit Verification Code</label>
+            <input id="fp-otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code">
+          </div>
+          <div class="field">
+            <label for="fp-new-pwd">New Password (min 6 characters)</label>
+            <div class="input-wrap">
+              <input id="fp-new-pwd" type="password" placeholder="Enter new password">
+              <button type="button" class="pwd-toggle" data-toggle="fp-new-pwd">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" id="btn-reset-pwd">Verify & Reset Password</button>
+        </div>
+
+        <div style="margin-top:14px; text-align:center;">
+          <button type="button" class="btn-link" id="back-to-login">← Back to Sign In</button>
+        </div>
+      </form>
+
+      <div class="auth-footer-switch">
+        <span>Canteen staff or manager?</span>
+        <a class="btn-link" href="canteen-login.html">Open Canteen Staff Portal →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const nextUrl = params.get('next') || 'index.html';
+
+  const alertBox = document.getElementById('alert-box');
+  const otpInbox = document.getElementById('otp-inbox');
+  const formLogin = document.getElementById('form-login');
+  const formReg = document.getElementById('form-register');
+  const formForgot = document.getElementById('form-forgot');
+  const tabLogin = document.getElementById('tab-login');
+  const tabReg = document.getElementById('tab-register');
+
+  function showAlert(msg, type = 'error') {
+    alertBox.textContent = msg;
+    alertBox.className = `alert show alert--${type}`;
+  }
+  function clearAlerts() {
+    alertBox.className = 'alert';
+    otpInbox.className = 'alert alert--otp';
+  }
+
+  function switchView(view) {
+    clearAlerts();
+    formLogin.hidden = view !== 'login';
+    formReg.hidden = view !== 'register';
+    formForgot.hidden = view !== 'forgot';
+    tabLogin.setAttribute('aria-selected', String(view === 'login'));
+    tabReg.setAttribute('aria-selected', String(view === 'register'));
+  }
+
+  tabLogin.addEventListener('click', () => switchView('login'));
+  tabReg.addEventListener('click', () => switchView('register'));
+  document.getElementById('open-forgot').addEventListener('click', () => {
+    switchView('forgot');
+    document.getElementById('forgot-step-1').hidden = false;
+    document.getElementById('forgot-step-2').hidden = true;
+  });
+  document.getElementById('back-to-login').addEventListener('click', () => switchView('login'));
+
+  document.querySelectorAll('.pwd-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById(btn.dataset.toggle);
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      btn.textContent = isPwd ? 'Hide' : 'Show';
+    });
+  });
+
+  document.getElementById('fill-demo-student').addEventListener('click', () => {
+    document.getElementById('login-id').value = 'student_demo';
+    document.getElementById('login-pwd').value = 'Student@2026';
+  });
+
+  // If already logged in as customer, redirect
+  Auth.verifyCustomer().then(u => {
+    if (u) window.location.replace(nextUrl);
+  });
+
+  formLogin.addEventListener('submit', async e => {
+    e.preventDefault();
+    clearAlerts();
+    const identifier = document.getElementById('login-id').value.trim();
+    const password = document.getElementById('login-pwd').value;
+    if (!identifier || !password) {
+      showAlert('Please enter your username/email and password.');
+      return;
+    }
+    const btn = document.getElementById('btn-login');
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+    try {
+      const data = await Auth.apiFetch('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, password }),
+      }, 'customer');
+      Auth.setCustomerSession(data.token, data.user);
+      window.location.href = nextUrl;
+    } catch (err) {
+      showAlert(err.message);
+      btn.disabled = false;
+      btn.textContent = 'Sign In to Hangry';
+    }
+  });
+
+  formReg.addEventListener('submit', async e => {
+    e.preventDefault();
+    clearAlerts();
+    const full_name = document.getElementById('reg-name').value.trim();
+    const username = document.getElementById('reg-user').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const password = document.getElementById('reg-pwd').value;
+    const pwd2 = document.getElementById('reg-pwd2').value;
+
+    if (!full_name || !username || !email || !password) {
+      showAlert('Please fill in all required fields.');
+      return;
+    }
+    if (password !== pwd2) {
+      showAlert('Passwords do not match.');
+      return;
+    }
+
+    const btn = document.getElementById('btn-register');
+    btn.disabled = true;
+    btn.textContent = 'Creating account...';
+    try {
+      const data = await Auth.apiFetch('/api/auth/register', {
+        method: 'POST',
+        body: JSON.stringify({ full_name, username, email, password }),
+      }, 'customer');
+      Auth.setCustomerSession(data.token, data.user);
+      window.location.href = nextUrl;
+    } catch (err) {
+      showAlert(err.message);
+      btn.disabled = false;
+      btn.textContent = 'Create Account';
+    }
+  });
+
+  document.getElementById('btn-send-otp').addEventListener('click', async () => {
+    clearAlerts();
+    const identifier = document.getElementById('fp-id').value.trim();
+    if (!identifier) {
+      showAlert('Please enter your registered username or email ID.');
+      return;
+    }
+    try {
+      const data = await Auth.apiFetch('/api/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, portal: 'customer' }),
+      }, 'customer');
+      showAlert(data.message, 'success');
+      if (data.dev_otp) {
+        otpInbox.innerHTML = `📧 <strong>Campus Mail Inbox (${data.email_masked}):</strong> Your Hangry verification code is <strong>${data.dev_otp}</strong> (valid 10 min)`;
+        otpInbox.className = 'alert alert--otp show';
+      }
+      document.getElementById('forgot-step-1').hidden = true;
+      document.getElementById('forgot-step-2').hidden = false;
+    } catch (err) {
+      showAlert(err.message);
+    }
+  });
+
+  formForgot.addEventListener('submit', async e => {
+    e.preventDefault();
+    clearAlerts();
+    const identifier = document.getElementById('fp-id').value.trim();
+    const otp = document.getElementById('fp-otp').value.trim();
+    const new_password = document.getElementById('fp-new-pwd').value;
+    try {
+      const data = await Auth.apiFetch('/api/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, otp, new_password }),
+      }, 'customer');
+      switchView('login');
+      showAlert(data.message, 'success');
+    } catch (err) {
+      showAlert(err.message);
+    }
+  });
+})();
+</script>
+</body>
+</html>

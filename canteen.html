@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Order Portal · Hangry RVCE</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+
+<header class="portal-nav portal-nav--dark">
+  <div class="portal-wrap portal-nav__inner">
+    <a class="brand-mark" href="canteen.html">
+      <span class="brand-tile" aria-hidden="true">H</span>
+      Hangry <span style="font-family:var(--font-mono); font-size:12px; color:#e9c46a; font-weight:600; margin-left:4px;">KITCHEN</span>
+    </a>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <button type="button" id="sound-toggle" class="nav-pill-link" style="cursor:pointer;">🔔 Sound: ON</button>
+      <a class="nav-pill-link" href="index.html" target="_blank">Student Storefront ↗</a>
+      <button type="button" id="canteen-logout" class="nav-pill-link" style="cursor:pointer; border-color:rgba(184,50,31,0.6); color:#ffb8ac;">Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<main class="kds-main">
+  <div class="portal-wrap">
+    <section class="kds-hero" aria-label="Canteen Identity">
+      <div class="kds-hero__left">
+        <img id="kds-logo" class="kds-logo" src="assets/canteens/canteen-1-logo.jpg" alt="Canteen logo">
+        <div>
+          <h1 id="kds-canteen-name">Loading Canteen...</h1>
+          <p id="kds-manager-info">Verifying staff session...</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+        <span class="kds-live-pill"><span class="kds-live-dot"></span> LIVE · ISOLATED COUNTER FEED</span>
+        <span id="kds-sync-time" style="font-family:var(--font-mono); font-size:11.5px; color:#b8a68e;">Syncing every 2.5s</span>
+      </div>
+    </section>
+
+    <section class="kds-stats" aria-label="Order Summary">
+      <div class="kds-stat">
+        <div class="kds-stat__label">Incoming (New)</div>
+        <div class="kds-stat__val" id="stat-placed" style="color:#b8321f;">0</div>
+      </div>
+      <div class="kds-stat">
+        <div class="kds-stat__label">Preparing</div>
+        <div class="kds-stat__val" id="stat-preparing" style="color:#b46d09;">0</div>
+      </div>
+      <div class="kds-stat">
+        <div class="kds-stat__label">Ready on Shelf</div>
+        <div class="kds-stat__val" id="stat-ready" style="color:#2c5e27;">0</div>
+      </div>
+      <div class="kds-stat">
+        <div class="kds-stat__label">Today's Revenue</div>
+        <div class="kds-stat__val" id="stat-rev">₹0</div>
+      </div>
+    </section>
+
+    <section class="kds-toolbar" aria-label="Filter and Search Orders">
+      <div class="kds-filters" id="kds-filters" role="group" aria-label="Filter by order status">
+        <button type="button" class="kds-tab" data-status="active" aria-pressed="true">Active Queue</button>
+        <button type="button" class="kds-tab" data-status="placed" aria-pressed="false">Incoming</button>
+        <button type="button" class="kds-tab" data-status="preparing" aria-pressed="false">Preparing</button>
+        <button type="button" class="kds-tab" data-status="ready" aria-pressed="false">Ready on Shelf</button>
+        <button type="button" class="kds-tab" data-status="collected" aria-pressed="false">Collected</button>
+        <button type="button" class="kds-tab" data-status="all" aria-pressed="false">All</button>
+      </div>
+      <div class="kds-search">
+        <input id="kds-q" type="search" placeholder="Search token # or student name...">
+      </div>
+    </section>
+
+    <section class="kds-grid" id="kds-grid" aria-live="polite"></section>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/canteen.js"></script>
+</body>
+</html>

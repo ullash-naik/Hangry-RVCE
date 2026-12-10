@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canteen Partner Login · Hangry RVCE Kitchen Portal</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+
+<header class="portal-nav portal-nav--dark">
+  <div class="portal-wrap portal-nav__inner">
+    <a class="brand-mark" href="index.html">
+      <span class="brand-tile" aria-hidden="true">H</span>
+      Hangry <span style="font-family:var(--font-mono); font-size:12px; color:#e9c46a; font-weight:600; margin-left:4px;">PARTNER</span>
+    </a>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a class="nav-pill-link" href="login.html">Student Login</a>
+      <a class="nav-pill-link" href="index.html">← Back to Menu</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-main auth-main--dark">
+  <div class="auth-shell">
+    <aside class="auth-aside auth-aside--canteen">
+      <div>
+        <span class="auth-badge auth-badge--gold">🔒 Authorized Canteen Staff Only</span>
+        <h1>Kitchen & Order Collection Portal</h1>
+        <p>Manage incoming student pre-orders, start kitchen preparation, and notify students when their food is ready on the pickup shelf.</p>
+        <ul class="auth-perks">
+          <li><span class="dot">✓</span><span><strong>Strict Canteen Isolation:</strong> Each canteen only receives orders placed specifically for its own counter.</span></li>
+          <li><span class="dot">✓</span><span><strong>Role-Protected Gate:</strong> Student & customer accounts are strictly blocked from signing into this portal.</span></li>
+          <li><span class="dot">✓</span><span><strong>Live Token Feed:</strong> Instant order tickets with token #, student name, pickup slot, and food items.</span></li>
+        </ul>
+      </div>
+      <div style="font-size:12.5px; color:#a8957c; border-top:1px solid rgba(233,196,106,0.2); padding-top:14px;">
+        Protected by PBKDF2-SHA256 & Server-Side Role Verification
+      </div>
+    </aside>
+
+    <section class="auth-card" aria-label="Canteen Staff Authentication">
+      <div id="alert-box" class="alert" role="alert"></div>
+      <div id="otp-inbox" class="alert alert--otp" role="status"></div>
+
+      <!-- Canteen Staff Login Form -->
+      <form id="form-canteen-login" novalidate>
+        <h2>Canteen Partner Sign In</h2>
+        <p class="auth-sub">Sign in with your assigned canteen manager account.</p>
+
+        <div class="field">
+          <label for="c-select">Select Your Canteen Counter</label>
+          <select id="c-select">
+            <option value="">Auto-detect from account</option>
+            <option value="canteen_1">1 · Café Mingos (IT / CS Block)</option>
+            <option value="canteen_2">2 · MM Foods (Chemical Dept)</option>
+            <option value="canteen_3">3 · Main Mingos (Central Food Court)</option>
+            <option value="canteen_4">4 · MM Foods (Library Block)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="c-id">Staff Username or Email ID</label>
+          <input id="c-id" type="text" autocomplete="username" placeholder="e.g. mingos_owner or mingos@rvce.edu.in" required>
+        </div>
+
+        <div class="field">
+          <label for="c-pwd">
+            <span>Staff Password</span>
+            <button type="button" class="btn-link" id="open-forgot">Forgot password?</button>
+          </label>
+          <div class="input-wrap">
+            <input id="c-pwd" type="password" autocomplete="current-password" placeholder="Enter canteen staff password" required>
+            <button type="button" class="pwd-toggle" data-toggle="c-pwd">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-c-login">Open Kitchen Dashboard</button>
+
+        <details class="demo-box">
+          <summary>4 Canteen Partner Accounts (For Testing)</summary>
+          <div class="demo-grid">
+            <div class="demo-cred">
+              <code>1. mingos_owner / Mingos@2026</code>
+              <button type="button" class="demo-fill-btn" data-fill="canteen_1" data-u="mingos_owner" data-p="Mingos@2026">Fill</button>
+            </div>
+            <div class="demo-cred">
+              <code>2. mmchem_owner / Mmchem@2026</code>
+              <button type="button" class="demo-fill-btn" data-fill="canteen_2" data-u="mmchem_owner" data-p="Mmchem@2026">Fill</button>
+            </div>
+            <div class="demo-cred">
+              <code>3. mainmingos_owner / Mainmingos@2026</code>
+              <button type="button" class="demo-fill-btn" data-fill="canteen_3" data-u="mainmingos_owner" data-p="Mainmingos@2026">Fill</button>
+            </div>
+            <div class="demo-cred">
+              <code>4. mmlib_owner / Mmlib@2026</code>
+              <button type="button" class="demo-fill-btn" data-fill="canteen_4" data-u="mmlib_owner" data-p="Mmlib@2026">Fill</button>
+            </div>
+          </div>
+        </details>
+      </form>
+
+      <!-- Canteen Staff Forgot Password Form -->
+      <form id="form-canteen-forgot" hidden novalidate>
+        <h2>Reset staff password</h2>
+        <p class="auth-sub">Enter your registered canteen staff username or email ID.</p>
+
+        <div id="forgot-step-1">
+          <div class="field">
+            <label for="fp-id">Staff Username or Email ID</label>
+            <input id="fp-id" type="text" placeholder="e.g. mingos@rvce.edu.in" required>
+          </div>
+          <button type="button" class="btn-submit" id="btn-send-otp">Send Verification Code</button>
+        </div>
+
+        <div id="forgot-step-2" hidden>
+          <div class="field">
+            <label for="fp-otp">6-Digit Verification Code</label>
+            <input id="fp-otp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code">
+          </div>
+          <div class="field">
+            <label for="fp-new-pwd">New Staff Password (min 6 characters)</label>
+            <div class="input-wrap">
+              <input id="fp-new-pwd" type="password" placeholder="Enter new password">
+              <button type="button" class="pwd-toggle" data-toggle="fp-new-pwd">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" id="btn-reset-pwd">Verify & Reset Password</button>
+        </div>
+
+        <div style="margin-top:14px; text-align:center;">
+          <button type="button" class="btn-link" id="back-to-login">← Back to Staff Sign In</button>
+        </div>
+      </form>
+
+      <div class="auth-footer-switch">
+        <span>Looking to order food as a student?</span>
+        <a class="btn-link" href="login.html">Go to Student Login →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+<script>
+(() => {
+  const alertBox = document.getElementById('alert-box');
+  const otpInbox = document.getElementById('otp-inbox');
+  const formLogin = document.getElementById('form-canteen-login');
+  const formForgot = document.getElementById('form-canteen-forgot');
+
+  function showAlert(msg, type = 'error') {
+    alertBox.textContent = msg;
+    alertBox.className = `alert show alert--${type}`;
+  }
+  function clearAlerts() {
+    alertBox.className = 'alert';
+    otpInbox.className = 'alert alert--otp';
+  }
+
+  document.querySelectorAll('.pwd-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById(btn.dataset.toggle);
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      btn.textContent = isPwd ? 'Hide' : 'Show';
+    });
+  });
+
+  document.querySelectorAll('[data-fill]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('c-select').value = btn.dataset.fill;
+      document.getElementById('c-id').value = btn.dataset.u;
+      document.getElementById('c-pwd').value = btn.dataset.p;
+    });
+  });
+
+  document.getElementById('open-forgot').addEventListener('click', () => {
+    clearAlerts();
+    formLogin.hidden = true;
+    formForgot.hidden = false;
+    document.getElementById('forgot-step-1').hidden = false;
+    document.getElementById('forgot-step-2').hidden = true;
+  });
+
+  document.getElementById('back-to-login').addEventListener('click', () => {
+    clearAlerts();
+    formForgot.hidden = true;
+    formLogin.hidden = false;
+  });
+
+  // If already authenticated as canteen_owner, jump straight to dashboard
+  Auth.verifyCanteen().then(u => {
+    if (u) window.location.replace('canteen.html');
+  });
+
+  formLogin.addEventListener('submit', async e => {
+    e.preventDefault();
+    clearAlerts();
+    const canteen_id = document.getElementById('c-select').value;
+    const identifier = document.getElementById('c-id').value.trim();
+    const password = document.getElementById('c-pwd').value;
+
+    if (!identifier || !password) {
+      showAlert('Please enter your canteen staff username/email and password.');
+      return;
+    }
+
+    const btn = document.getElementById('btn-c-login');
+    btn.disabled = true;
+    btn.textContent = 'Verifying staff credentials...';
+    try {
+      const data = await Auth.apiFetch('/api/auth/canteen-login', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, password, canteen_id }),
+      }, 'canteen');
+      Auth.setCanteenSession(data.token, data.user);
+      window.location.href = 'canteen.html';
+    } catch (err) {
+      showAlert(err.message);
+      btn.disabled = false;
+      btn.textContent = 'Open Kitchen Dashboard';
+    }
+  });
+
+  document.getElementById('btn-send-otp').addEventListener('click', async () => {
+    clearAlerts();
+    const identifier = document.getElementById('fp-id').value.trim();
+    if (!identifier) {
+      showAlert('Please enter your staff username or email ID.');
+      return;
+    }
+    try {
+      const data = await Auth.apiFetch('/api/auth/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, portal: 'canteen' }),
+      }, 'canteen');
+      showAlert(data.message, 'success');
+      if (data.dev_otp) {
+        otpInbox.innerHTML = `📧 <strong>Partner Mail Inbox (${data.email_masked}):</strong> Staff reset code is <strong>${data.dev_otp}</strong> (valid 10 min)`;
+        otpInbox.className = 'alert alert--otp show';
+      }
+      document.getElementById('forgot-step-1').hidden = true;
+      document.getElementById('forgot-step-2').hidden = false;
+    } catch (err) {
+      showAlert(err.message);
+    }
+  });
+
+  formForgot.addEventListener('submit', async e => {
+    e.preventDefault();
+    clearAlerts();
+    const identifier = document.getElementById('fp-id').value.trim();
+    const otp = document.getElementById('fp-otp').value.trim();
+    const new_password = document.getElementById('fp-new-pwd').value;
+    try {
+      const data = await Auth.apiFetch('/api/auth/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ identifier, otp, new_password }),
+      }, 'canteen');
+      formForgot.hidden = true;
+      formLogin.hidden = false;
+      showAlert(data.message, 'success');
+    } catch (err) {
+      showAlert(err.message);
+    }
+  });
+})();
+</script>
+</body>
+</html>

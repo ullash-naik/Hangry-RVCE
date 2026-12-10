@@ -1,0 +1,13 @@
+# Local SQLite database (auto-created with seeded accounts on first run)
+hangry.db
+hangry.db-wal
+hangry.db-shm
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
